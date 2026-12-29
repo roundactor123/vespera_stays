@@ -1,0 +1,2 @@
+{"name":"hotel-rate-comparator","private":true,"workspaces":["backend","frontend"],
+"scripts":{"api":"npm run api -w backend","worker":"npm run worker -w backend","web":"npm run dev -w frontend","test":"npm test -w backend"}}
