@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 import { searchHotels } from './api/hotelApi';
 import { Header } from './components/Header';
+import { HeroCarousel } from './components/HeroCarousel';
 import { SearchForm } from './components/SearchForm';
 import { LoadingState } from './components/LoadingState';
 import { ResultCard } from './components/ResultCard';
-import { Photo } from './components/Photo';
-import { hero } from './data/hotelVisuals';
+import { heroSlides, pageBackdrop } from './data/hotelVisuals';
 import type { SearchInput, ComparisonResult } from './types/hotel';
 
 type State = { kind: 'idle' | 'loading' } | { kind: 'done'; result: ComparisonResult; input: SearchInput } | { kind: 'error'; message: string; input: SearchInput };
@@ -26,9 +26,10 @@ export default function App() {
   }
   return (
     <>
+      <div className="page-bg" style={{ backgroundImage: `url(${pageBackdrop})` }} aria-hidden="true" />
       <Header />
       <main>
-        <div className="hero"><Photo src={hero} alt="Hotel pool and courtyard" /><h1>A quieter way to find your rate</h1></div>
+        <HeroCarousel slides={heroSlides} title="A quieter way to find your rate" />
         <SearchForm busy={state.kind === 'loading'} onSearch={search} />
         {state.kind === 'loading' && <LoadingState onCancel={() => { abort.current?.abort(); setState({ kind: 'idle' }); }} />}
         {state.kind === 'done' && <ResultCard result={state.result} input={state.input} />}

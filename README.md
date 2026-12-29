@@ -7,9 +7,13 @@ A full-stack hotel rate comparison engine powered by **Temporal.io** (`@temporal
 ## Live Demo
 
 ### Search UI (`http://localhost:5173`)
+The search view features a full-page photographic backdrop, a 4-slide hero carousel (*Coastal Retreats*, *Island Sanctuaries*, *Boutique Suites*, *Heritage Palaces*), and quick city pills:
+
+![Vespera Stays Hero Carousel & Search UI](docs/ui-hero-carousel.png)
+
 Searching for **Goa** compares Supplier A and Supplier B in parallel and renders the cheapest result (**Alila Diwa Goa** from **Supplier B** at ₹13,800/night):
 
-![Vespera Stays Hotel Rate Comparator UI](docs/ui-demo.png)
+![Vespera Stays Search Result Card](docs/ui-search-result.png)
 
 ### Temporal Workflow Timeline (`http://localhost:8233`)
 The Temporal Web UI shows `fetchSupplierA` and `fetchSupplierB` executing concurrently alongside their 5s `CancellationScope` timers:
@@ -107,7 +111,8 @@ sequenceDiagram
 hotel-rate-comparator/
 ├── package.json                                  # Workspace scripts (api, worker, web, test)
 ├── docs/                                         # UI & Temporal demo screenshots for README
-│   ├── ui-demo.png
+│   ├── ui-hero-carousel.png
+│   ├── ui-search-result.png
 │   └── temporal-timeline.png
 ├── backend/
 │   ├── package.json
@@ -143,6 +148,7 @@ hotel-rate-comparator/
         ├── styles/theme.css                      # Responsive editorial styling
         └── components/
             ├── Header.tsx                        # Brand header ("Vespera Stays — Powered by Temporal")
+            ├── HeroCarousel.tsx                  # 4-slide auto-advancing hero carousel with controls
             ├── SearchForm.tsx                    # City, check-in, check-out, city pills, scenario selector
             ├── LoadingState.tsx                  # Parallel supplier progress indicator + Cancel search button
             ├── ResultCard.tsx                    # Winning hotel name, supplier badge, per-night & total INR rate
